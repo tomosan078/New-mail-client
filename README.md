@@ -1,28 +1,17 @@
-# CoreMail Studio
+# Associated domain notice
 
-CORESERVER V2 上で動作する、メールアカウント管理と Web メール閲覧をまとめた軽量 PHP クライアントです。DirectAdmin API でメールアドレスを作成・変更・削除し、IMAP で受信トレイを表示します。
+関連ドメインであることと、所有者が **Pronelt** であることを表示する、依存関係のない静的 HTML ページです。
 
-## 必要環境
+## 利用方法
 
-- PHP 8.1 以上（cURL、mbstring、IMAP 拡張）
-- HTTPS
-- CORESERVER V2 / DirectAdmin のログインキー
+`index.html` を任意のドメインのドキュメントルートに配置してください。表示中のホスト名はブラウザから自動取得されるため、ドメインごとの書き換えは不要です。
 
-## セットアップ
+リンク先を設定するには、`index.html` の `body` 要素にある `data-related-name` をリンク先のドメイン名に、`data-related-url` をそのURLに変更してください。リンクは表示中の関連ドメイン名の直下に `go to リンク先名` として表示されます。
 
-```bash
-cp config.example.php config.php
-chmod 600 config.php
+ローカルで確認する場合:
+
+```sh
+python3 -m http.server 8000
 ```
 
-`config.php` のドメイン、DirectAdmin URL、ログインキー、IMAP / SMTP ホストを設定し、ドキュメントルートを `public/` に向けます。ブラウザでアクセスすると管理者作成画面が開きます。
-
-DirectAdmin 接続の確認前は `directadmin.enabled` を `false` にすると、サーバー側を変更せず UI とアカウント台帳を確認できます。接続情報とデータファイルは公開ディレクトリの外に保存してください。
-
-## ローカル確認
-
-```bash
-php -S 127.0.0.1:8080 -t public
-```
-
-> 本番運用前に CORESERVER V2 の管理画面でバックアップを取得し、テスト用メールアカウントで API 接続を確認してください。
+その後、`http://localhost:8000` を開きます。
